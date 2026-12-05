@@ -1,5 +1,5 @@
 # install_python_in_venv_ubuntu
-This repository provides step-by-step instructions to install a specific Python version from source and use it inside an isolated virtual environment (venv) on Ubuntu.
+This repository provides step-by-step instructions to install and use a specific Python version inside a virtual environment (venv) on Ubuntu.
 <br><br>
 
 # Steps:
