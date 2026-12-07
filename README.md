@@ -94,25 +94,13 @@ Expected output for this example:
 Python 3.13.13
 ```
 
-Check that important standard-library extensions are available:
-```bash
-python -c "import ssl, sqlite3, bz2, lzma, ctypes, tkinter, readline, decimal; print('All checks passed')"
-```
-> Run these checks while the virtual environment is active.
-
 <br><br>
 
-## 7. Upgrade pip & Install Packages
+## 7. Upgrade pip
 Upgrade pip inside the virtual environment:
 ```bash
 python -m pip install --upgrade pip
 ```
-
-For example, install common scientific and machine-learning packages:
-```bash
-python -m pip install numpy scipy pandas matplotlib scikit-learn
-```
-> These are example packages. Install only the libraries required by your project. Using `python -m pip` helps ensure that packages are installed into the currently active environment.
 
 <br><br>
 
@@ -122,49 +110,3 @@ When you finish working:
 deactivate
 ```
 > Deactivation returns your shell to the system environment. Your virtual environment and installed packages remain available for the next time you activate it.
-
-<br><br>
-
-## 9. Important Notes
-- Do not replace or manually modify Ubuntu's system Python. System tools may depend on it.
-- Do not use `sudo pip install` to install project packages. Activate your venv and use `python -m pip` instead.
-- A Python version compiled from source is installed under `/usr/local` by default and is not managed by Ubuntu's `apt` package manager. You must compile and install a newer version yourself when you want to update it.
-- A virtual environment is associated with the Python interpreter used to create it. If you remove that interpreter or change to a different Python version, create a new venv.
-- If an optional module is missing, install its corresponding development library, then clean and rebuild Python as described in the Troubleshooting section.
-
-<br><br>
-
-## 10. Troubleshooting
-
-**Python command is not found**
-
-Check whether the versioned executable exists:
-```bash
-/usr/local/bin/python3.13 --version
-```
-If this works, use the full path when creating the venv. You can also check whether `/usr/local/bin` is included in your `PATH`.
-
-**An optional module cannot be imported**
-
-The required development library may have been missing when Python was configured. Install the missing dependency, return to the Python source directory, and rebuild:
-```bash
-make distclean
-./configure --enable-optimizations
-make -j$(nproc)
-sudo make altinstall
-```
-
-**pip is not available inside the virtual environment**
-
-Activate the environment and run:
-```bash
-python -m ensurepip --upgrade
-python -m pip install --upgrade pip
-```
-
-<br><br>
-
-## References
-- [Python 3.13 Downloads](https://www.python.org/downloads/)
-- [Python Developer's Guide – Setup and Building](https://devguide.python.org/getting-started/setup-building/)
-- [Python 3.13 – Configure and Build Options](https://docs.python.org/3.13/using/configure.html)
